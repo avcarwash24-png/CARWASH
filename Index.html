@@ -3,7 +3,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAR WASH</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#171717;color:#eee;font:16px/1.55 system-ui,sans-serif}
@@ -37,12 +36,33 @@ footer{text-align:center;color:#aaa;border-top:1px solid #444;margin-top:24px;pa
 </header>
 
 <section id="content"></section>
-
 <footer>CAR WASH • Ждановичи</footer>
 </main>
 
 <script>
 const pages = {
+
+"Главное меню": `
+<h2>Добро пожаловать!</h2>
+<p>Чистый автомобиль. Удобная мойка. Больше выгоды.</p>
+
+<button class="promo" onclick="show('Кэшбэк')">
+<strong>7% КЭШБЭК</strong><br>
+ПО КЛИЕНТСКОЙ КАРТЕ<br>
+7 рублей за каждые 100 рублей пополнения клиентской карты
+</button>
+
+<button onclick="show('Стоимость мойки')">
+Стоимость мойки<br>
+<b>2,40 BYN/мин</b>
+</button>
+
+<button onclick="show('Клиентская карта')">Клиентская карта　›</button>
+<button onclick="show('Программы мойки')">Программы мойки　›</button>
+<button onclick="show('Правила пользования')">Правила пользования　›</button>
+<button onclick="show('Как нас найти')">Как нас найти　›</button>
+<button onclick="show('Связь с администратором')">Связь с администратором　›</button>
+`,
 
 "Программы мойки": `
 <h3>1. Предварительная мойка</h3>
@@ -50,7 +70,11 @@ const pages = {
 
 <h3>2. Активная пена</h3>
 Специальный состав для удаления загрязнений. Расстояние: 25 см.
-<p class="warn">ПИСТОЛЕТ №2: правый, с красным шлангом. Смойте пену программой №3 не позднее чем через 1 минуту после нанесения.</p>
+
+<p class="warn">
+ПИСТОЛЕТ №2: правый, с красным шлангом.
+Смойте пену программой №3 не позднее чем через 1 минуту после нанесения.
+</p>
 
 <h3>3. Смыв</h3>
 Удалите остатки загрязнений и моющих средств чистой водой под высоким давлением. Расстояние: 30 см.
@@ -64,6 +88,7 @@ const pages = {
 
 "Правила пользования": `
 <small>Утверждены приказом директора ООО «Акватик-Юнион»</small>
+
 <p>Перед началом работы ознакомьтесь с правилами. После оплаты вы подтверждаете ознакомление с ними.</p>
 
 <b>Стоимость минуты: 2,40 BYN</b>
@@ -95,6 +120,7 @@ const pages = {
 </ul>
 
 <p>Моющие средства не должны попадать на асфальт.</p>
+
 <p>В случае нарушения клиентом действующих правил администрация ответственности не несёт. Аренда оборудования прекращается, уплаченные денежные средства не возвращаются.</p>
 `,
 
@@ -157,6 +183,7 @@ const pages = {
 
 "Кэшбэк": `
 <h3>7% КЭШБЭК</h3>
+
 Получайте 7 рублей за каждые 100 рублей пополнений. Пополнения суммируются даже при посещении в разные дни.
 
 <h3>20 + 30 + 50 = 100 BYN → +7 BYN</h3>
@@ -177,6 +204,10 @@ const pages = {
 </p>
 
 Для владельцев клиентских карт действует посекундная тарификация.
+
+<h3>Пылесос самообслуживания</h3>
+
+<p>Стоимость одной минуты — <b>1,20 BYN</b>.</p>
 
 <button onclick="show('Клиентская карта')">Преимущества карты</button>
 `,
@@ -208,96 +239,60 @@ const pages = {
 <p id="copyStatus" role="status" aria-live="polite"></p>
 
 <a href="https://www.instagram.com/av.carwash/">Instagram @av.carwash</a>
-`,
-
-"Главное меню": `
-<h2>Добро пожаловать!</h2>
-
-<p>Чистый автомобиль. Удобная мойка. Больше выгоды.</p>
-
-<button class="promo" onclick="show('Кэшбэк')">
-<strong>7% КЭШБЭК</strong><br>
-7 рублей за каждые 100 рублей пополнений
-</button>
-
-<div class="grid">
-<button onclick="show('Стоимость мойки')">
-Стоимость мойки<br>
-<b>2,40 BYN/мин</b>
-</button>
-
-<button onclick="show('Где купить карту')">
-Клиентская карта<br>
-<b>5 BYN</b>
-</button>
-</div>
-
-<button onclick="show('Клиентская карта')">Клиентская карта　›</button>
-
-<button onclick="show('Программы мойки')">Программы мойки　›</button>
-
-<button onclick="show('Правила пользования')">Правила пользования　›</button>
-
-<button onclick="show('Как нас найти')">Как нас найти　›</button>
-
-<button onclick="show('Связь с администратором')">Связь с администратором　›</button>
 `
+
 };
 
-async function copyPhone() {
-    const n = '+375293036076';
-    const status = document.getElementById('copyStatus');
+async function copyPhone(){
+const n = '+375293036076';
+const status = document.getElementById('copyStatus');
 
-    try {
-        await navigator.clipboard.writeText(n);
-        status.textContent = 'Номер скопирован';
-        return;
-    } catch (e) {}
+try {
+await navigator.clipboard.writeText(n);
+status.textContent = 'Номер скопирован';
+return;
+} catch(e) {}
 
-    const field = document.createElement('textarea');
-    field.value = n;
-    field.setAttribute('readonly', '');
-    field.style.position = 'fixed';
-    field.style.opacity = '0';
+const field = document.createElement('textarea');
+field.value = n;
+field.setAttribute('readonly','');
+field.style.position = 'fixed';
+field.style.opacity = '0';
 
-    document.body.appendChild(field);
+document.body.appendChild(field);
+field.select();
+field.setSelectionRange(0,n.length);
 
-    field.select();
-    field.setSelectionRange(0, n.length);
+let ok = false;
 
-    let ok = false;
+try {
+ok = document.execCommand('copy');
+} catch(e) {}
 
-    try {
-        ok = document.execCommand('copy');
-    } catch (e) {}
+field.remove();
 
-    field.remove();
+if(ok){
+status.textContent = 'Номер скопирован';
+} else {
+status.textContent = 'Скопируйте номер вручную:';
 
-    if (ok) {
-        status.textContent = 'Номер скопирован';
-    } else {
-        status.textContent = 'Скопируйте номер вручную:';
-
-        const input = document.createElement('input');
-        input.value = n;
-        input.readOnly = true;
-
-        status.appendChild(input);
-
-        input.focus();
-        input.select();
-        input.setSelectionRange(0, n.length);
-    }
+const input = document.createElement('input');
+input.value = n;
+input.readOnly = true;
+status.appendChild(input);
+input.focus();
+input.select();
+input.setSelectionRange(0,n.length);
+}
 }
 
-function show(name) {
-    document.getElementById('content').innerHTML =
-        (name === 'Главное меню'
-            ? ''
-            : '<button onclick="show(\'Главное меню\')">‹ Главное меню</button><h2>' + name + '</h2>')
-        + pages[name];
+function show(name){
+document.getElementById('content').innerHTML =
+(name === 'Главное меню' ? '' :
+'<button onclick="show(\'Главное меню\')">‹ Главное меню</button><h2>' + name + '</h2>')
++ pages[name];
 
-    window.scrollTo(0, 0);
+window.scrollTo(0,0);
 }
 
 show('Главное меню');
