@@ -927,11 +927,13 @@ ${menuItem(
 Помощь по вопросам оплаты,
 пополнения и работы оборудования.
 
-<a href="tel:+375293036076">
+<button type="button"
+onclick="callAdmin()">
 Позвонить
-</a>
+</button>
 
-<button type="button" onclick="copyPhone()">
+<button type="button"
+onclick="copyPhone()">
 Скопировать номер
 </button>
 
@@ -946,6 +948,12 @@ Instagram @av.carwash
 `
 
 };
+
+function callAdmin() {
+
+window.location.href = 'tel:+375293036076';
+
+}
 
 async function copyPhone() {
 
