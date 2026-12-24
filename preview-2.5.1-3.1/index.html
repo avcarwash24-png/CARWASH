@@ -30,7 +30,7 @@ const style=`
 #cw-modebar button:focus-visible{outline:2px solid white;outline-offset:2px}
 header.topbar #cw-mode-wrap{margin-left:auto;flex:0 1 auto}
 header.topbar .links{flex-shrink:0}
-header:not(.topbar) #cw-mode-wrap{width:100%;margin:0 0 10px}header:not(.topbar) #cw-modebar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;width:auto!important;max-width:100%!important}
+header:not(.topbar) #cw-mode-wrap{width:100%;margin:0 0 10px;justify-content:center!important}header:not(.topbar) #cw-modebar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;width:auto!important;max-width:100%!important}
 header:not(.topbar) #cw-modebar button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;padding:4px 6px!important;font:600 10px/1.2 system-ui!important;white-space:nowrap!important;min-height:26px!important}
 
 @media(max-width:800px){header.topbar{flex-wrap:wrap;gap:8px}header.topbar #cw-mode-wrap{margin-left:auto}#cw-modebar button{padding:4px 6px}}
@@ -42,7 +42,7 @@ let pending=0;
 frame.addEventListener('load',()=>{mount();frame.classList.remove('switching')});
 function adapt(){
  const desktop=mode==='desktop'||(mode==='auto'&&screenMode.matches);
- const next=desktop?'desktop.html?v=20261224-minimal-icons':'mobile.html?v=20261224-mode-row';
+ const next=desktop?'desktop.html?v=20261224-minimal-icons':'mobile.html?v=20261224-mode-center';
  clearTimeout(pending);
  if(next===selected){frame.classList.remove('switching');sync();return}
  const load=()=>{selected=next;frame.src=next;frame.title=desktop?'CAR WASH — 3.1':'CAR WASH — 2.5.1'};
