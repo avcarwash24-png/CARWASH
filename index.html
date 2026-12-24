@@ -1,7 +1,72 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101112"><title>CAR WASH 2.2 — макет</title><style>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101112"><title>CAR WASH 2.3 — макет</title><style>
 :root{--bg:#101112;--card:#202224;--border:#353739;--orange:#ff812c;--text:#f5f5f5;--muted:#a9adb1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}main{max-width:540px;margin:auto;padding:20px 16px}header{text-align:center;padding:14px 0 25px}header svg{max-width:85%}h1{font-size:38px;margin:0;font-weight:900;letter-spacing:3px}h2{font-size:25px;margin:22px 0 16px;line-height:1.25}h3{font-size:20px;margin:24px 0 10px}h3,b{color:var(--orange)}small{color:var(--muted)}p{margin:12px 0}.status{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#c9ccce}.status-dot{width:8px;height:8px;border-radius:50%;background:#65b98a;box-shadow:0 0 10px #65b98555}button,a{display:block;width:100%;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:15px;padding:16px;margin:10px 0;text-align:left;font:inherit;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}button:active,a:active{transform:scale(.98)}button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}.promo{background:var(--orange);color:#171717;border:none;padding:22px;border-radius:20px;margin-bottom:14px}.promo-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.promo strong{font-size:29px;font-weight:900;letter-spacing:-.7px}.promo-label{font-size:13px;font-weight:800;letter-spacing:.5px}.promo-description{margin-top:10px;font-size:14px;line-height:1.4;color:#302014}.price-card{padding:20px;border-radius:20px}.price-label{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:1px}.price-row{display:flex;align-items:baseline;gap:9px;margin-top:8px}.price-value{font-size:40px;font-weight:850;color:var(--orange);line-height:1.15}.price-unit{color:#c9ccce;font-size:15px}.section-label{margin:24px 2px 10px;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--muted)}.menu-item{display:flex;align-items:center;gap:13px;padding:13px;min-height:76px}.menu-icon{width:45px;height:45px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#38291f;color:var(--orange)}.menu-text{flex:1;min-width:0}.menu-title{font-size:15px;font-weight:650;line-height:1.3}.menu-description{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}.arrow{color:#777b80;font-size:26px;font-weight:300;margin-left:auto}.icon{width:23px;height:23px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.promo .icon{width:35px;height:35px}.price-label .icon{color:var(--orange)}.back{display:flex;align-items:center;gap:12px;background:transparent;border:2px solid var(--orange);border-radius:14px;color:var(--text);padding:12px 15px;font-size:15px;font-weight:700}.back-arrow{width:22px;height:22px;flex-shrink:0;color:var(--orange);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.page-body{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;overflow-wrap:break-word}.page-body>h3:first-child{margin-top:0}.page-body button,.page-body a{background:#2b2d30}.page-body a.phone-link{display:inline;width:auto;background:transparent;color:var(--orange);border:none;border-radius:0;padding:0;margin:0;font:inherit;text-decoration:none}.warn{border-left:4px solid #ff7777;padding:14px;background:#382424;border-radius:0 10px 10px 0;margin:16px 0}.client{border:1px solid #777;border-radius:18px;padding:24px;background:linear-gradient(155deg,#171717 58%,#ff812c 59%,#ff812c 68%,#171717 69%);max-width:320px;min-height:170px;margin:0 auto 20px}.client strong{font-size:32px}ol,ul{padding-left:23px}li{margin:12px 0}footer{text-align:center;color:#777b80;border-top:1px solid var(--border);margin-top:28px;padding:18px 0 8px;font-size:12px;letter-spacing:.7px}input{max-width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit}#copyStatus{color:var(--orange);font-size:14px}@media(prefers-reduced-motion:reduce){button,a{transition:none}}
 .direction{position:relative;padding:24px 45px 24px 20px;border-radius:20px;border:1px solid #6d4933;background:linear-gradient(135deg,#30251f,#202224);min-height:160px}.direction h2{margin:14px 0 5px;font-size:23px}.direction .arrow{position:absolute;right:20px;top:50%}.cars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.cars button{margin:0;font-size:13px;padding:12px;min-height:60px}.cars .selected{border:2px solid var(--orange);color:var(--orange);background:#38291f}.pricegroup{border:1px solid var(--border);border-radius:15px;background:var(--card);overflow:hidden}details{padding:14px;border-bottom:1px solid var(--border)}details:last-child{border:0}summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;font-size:14px;align-items:center}summary strong{color:var(--orange);text-align:right;flex-shrink:0;max-width:42%}details p{font-size:13px;color:var(--muted)} .pricegroup details.featured-wash { outline: 1px solid #ff7900; outline-offset: -1px; border-radius: 10px; }
+
+/* CAR WASH 2.3 — refreshed home screen */
+.home-intro{padding:4px 2px 16px}
+.home-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--orange);font-size:11px;font-weight:850;letter-spacing:1.8px;text-transform:uppercase}
+.home-intro h2{font-size:30px;line-height:1.08;letter-spacing:-.8px;margin:10px 0 9px}
+.home-intro p{color:var(--muted);font-size:14px;line-height:1.45;margin:0;max-width:390px}
+.home-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 22px}
+.home-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:172px;margin:0;padding:20px;border-radius:22px;overflow:hidden;text-align:left;background:linear-gradient(135deg,#292b2d,#171819);border:1px solid #49413b}
+.home-tile:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-45px;top:-55px;background:radial-gradient(circle,#ff812c35,transparent 68%);pointer-events:none}
+.home-tile.manual{background:linear-gradient(135deg,#30251f,#1b1c1d);border-color:#765039}
+.home-tile-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-tile-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:15px;background:#ff812c20;color:var(--orange)}
+.home-tile-icon .icon{width:26px;height:26px}
+.home-tile-tag{font-size:11px;font-weight:800;letter-spacing:1px;color:#c9ccce}
+.home-tile h3{font-size:22px;line-height:1.15;margin:16px 0 5px;color:var(--text)}
+.home-tile p{margin:0;color:#b7bbbf;font-size:13px;line-height:1.4}
+.home-tile-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px;color:var(--orange);font-size:13px;font-weight:800}
+.home-tile-bottom .arrow{color:var(--orange);font-size:25px;line-height:1}
+.home-quick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 20px}
+.home-quick button{margin:0;padding:13px 12px;border-radius:15px;min-height:70px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px}
+.home-quick .menu-icon{width:36px;height:36px;border-radius:11px}
+.home-quick .icon{width:19px;height:19px}
+.home-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding:14px 8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);color:var(--muted);font-size:11px}
+.home-trust span{display:flex;align-items:center;gap:6px}
+.home-trust i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#65b98a}
+@media(min-width:440px){.home-grid{grid-template-columns:1fr 1fr}.home-tile{min-height:205px;padding:17px}.home-tile h3{font-size:20px}.home-intro h2{font-size:34px}}
+@media(max-width:360px){.home-quick{grid-template-columns:1fr}.home-tile{min-height:160px}}
+
+
+/* CAR WASH 2.3 — PREMIUM BLACK / ABSTRACT */
+:root{--bg:#090a0b;--card:#141618;--border:#292d30;--orange:#f47a24;--text:#f5f4f1;--muted:#969b9f}
+body{background:radial-gradient(ellipse at 50% -18%,#292018 0%,#111213 34%,#090a0b 72%);background-attachment:fixed}
+main{max-width:560px;padding:22px 17px 30px}
+header{position:relative;padding:17px 0 25px}
+header:after{content:"";display:block;width:58px;height:2px;margin:17px auto 0;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+h1{font-size:35px;letter-spacing:5px}
+header small{display:block;margin-top:5px;letter-spacing:2px;text-transform:uppercase;font-size:10px}
+.status{font-size:11px;letter-spacing:.35px;color:#b8b8b5}
+.home-intro{position:relative;isolation:isolate;overflow:hidden;padding:28px 22px 25px;margin:0 -1px 17px;border:1px solid #38302a;border-radius:25px;background:linear-gradient(145deg,#1b1b1a 0%,#111314 58%,#1b1714 100%);box-shadow:0 18px 45px #0008}
+.home-intro:before{content:"";position:absolute;z-index:-1;width:245px;height:245px;right:-90px;top:-108px;border-radius:50%;border:1px solid #f47a2440;box-shadow:0 0 0 22px #f47a2408,0 0 0 48px #f47a2405,0 0 65px #f47a2418}
+.home-intro:after{content:"";position:absolute;z-index:-1;width:190px;height:1px;right:-12px;bottom:34px;transform:rotate(-34deg);background:linear-gradient(90deg,transparent,#f47a2460,transparent)}
+.home-kicker{font-size:10px;letter-spacing:2.2px;color:#f6a36b}
+.home-kicker i{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px #f47a24;display:inline-block}
+.home-intro h2{font-size:32px;line-height:1.08;letter-spacing:-1.1px;margin:17px 0 11px;max-width:340px}
+.home-intro p{font-size:13px;color:#b0b1af;max-width:300px}
+.home-grid{gap:11px;margin:0 0 23px}
+.home-tile{min-height:194px;padding:18px;border-radius:21px;border:1px solid #35383a;background:linear-gradient(150deg,#202326,#111315 72%);box-shadow:0 12px 28px #0005;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.home-tile.manual{background:linear-gradient(150deg,#28201b,#121313 72%);border-color:#5a3a28}
+.home-tile:after{width:175px;height:175px;right:-68px;top:-73px;background:radial-gradient(circle,#f47a2420,transparent 68%)}
+.home-tile:active{transform:scale(.985);border-color:#bd6b36;box-shadow:0 6px 18px #0008}
+.home-tile-icon{width:44px;height:44px;border:1px solid #75472c;background:#f47a2412;border-radius:14px}
+.home-tile h3{font-size:19px;letter-spacing:-.35px;margin:15px 0 6px}
+.home-tile p{font-size:12px;color:#a8abad}
+.home-tile-tag{font-size:9px;letter-spacing:1.25px;color:#c0a18c}
+.home-tile-bottom{font-size:11px;letter-spacing:.3px}
+.section-label{font-size:10px;letter-spacing:2px;margin:24px 3px 11px;color:#8e9294}
+.home-quick{gap:10px;margin-bottom:19px}
+.home-quick button{background:linear-gradient(135deg,#1a1c1e,#111314);border:1px solid #303437;border-radius:15px;min-height:66px;font-size:12px;letter-spacing:.1px}
+.home-quick .menu-icon{background:#f47a2412;border:1px solid #69432d;width:37px;height:37px}
+.home-trust{border-color:#292d30;color:#92989b;font-size:10px;letter-spacing:.25px}
+button,a{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+@media(min-width:440px){.home-intro{padding:32px 26px}.home-intro h2{font-size:36px}.home-tile{min-height:207px}.home-tile h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){button,a,.home-tile{transition:none}}
+
 </style></head><body><main><header><svg viewBox="0 0 340 70" width="250" aria-hidden="true"><path d="M15 65 Q48 32 120 35 Q178 0 225 18 L282 35 L318 43 L329 65 M36 62 Q55 35 112 45 Q156 53 215 40 M249 55 Q272 32 294 54" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M16 62 L35 49 L38 53 L18 67 Z M300 44 L316 46 L325 60 Z" fill="#ff812c"/></svg><h1>CAR WASH</h1><small id="subtitle">Автомоечный комплекс</small><div class="status" id="headStatus">Ждановичи · Кольцевая, 19</div></header><section id="content"></section><footer>CAR WASH • Ждановичи</footer></main><script>
 const icons={card:`<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>`,timer:`<circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6M12 2v3"/>`,rules:`<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6M9 19h4"/>`,wash:`<path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/><path d="M9 15a3 3 0 0 0 3 3"/>`,location:`<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`,support:`<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M19 19c0 2-3 3-7 3"/>`};
 function icon(name){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${icons[name]||''}</svg>`}function menuItem(name,description,symbol){return `<button class="menu-item" onclick="show('${name}')"><span class="menu-icon">${icon(symbol)}</span><span class="menu-text"><div class="menu-title">${name}</div><div class="menu-description">${description}</div></span><span class="arrow">›</span></button>`}
@@ -26,7 +91,31 @@ const back=(target,label='Главное меню')=>`<button class="back" oncli
 function prices(){return `<div class="section-label">ВЫБЕРИТЕ ТИП АВТОМОБИЛЯ</div><div class="cars">${cars.map((c,i)=>`<button class="${i===car?'selected':''}" aria-pressed="${i===car}" onclick="car=${i};show('Прайс')">${c}</button>`).join('')}</div><small>Цены в BYN · с 01.03.2026</small>${catalog.map(([g,items])=>`<h3>${g}</h3><div class="pricegroup">${items.map(([n,p,d])=>{let v=Array.isArray(p)?p[car]:p;return `<details class="${(n.startsWith('Трёхфазная')||(g==='Интерьер'&&n==='Комплексная уборка салона'))?'featured-wash':''}"><summary><span>${n}</span><strong>${v===null?'Не указана':v+' BYN'}</strong></summary>${d?`<p>${d}</p>`:'<p>Подробности уточняйте у мастера.</p>'}</details>`}).join('')}</div>`).join('')}<p><small>¹ Мойка микроавтобусов от 2,0 тонн — 50 BYN.<br>² Конечную сумму определяет мастер.<br>³ Уборка пассажирского отделения грузового микроавтобуса.</small></p>`}
 function show(name){const content=document.getElementById('content');if(name==='Главное меню'){mode='home'}else if(name==='Мойка самообслуживания'){mode='self'}else if(name==='Ручная мойка'||name==='Прайс'){mode='manual'}
 document.getElementById('subtitle').textContent=mode==='self'?'Автомойка самообслуживания':mode==='manual'?'Ручная автомойка':'Автомоечный комплекс';document.getElementById('headStatus').innerHTML=mode==='self'?'<span class="status-dot"></span>Круглосуточно 24/7 · 6 постов':mode==='manual'?'В порядке живой очереди':'Ждановичи · Кольцевая, 19';
-if(name==='Главное меню'){content.innerHTML=`<div class="section-label">ВЫБЕРИТЕ НАПРАВЛЕНИЕ</div><button class="direction" onclick="show('Мойка самообслуживания')"><span class="menu-icon">${icon('wash')}</span><h2>Мойка самообслуживания</h2><small>24/7 · 6 постов · 2,40 BYN/мин</small><span class="arrow">›</span></button><button class="direction" onclick="show('Ручная мойка')"><span class="menu-icon">${icon('rules')}</span><h2>Ручная мойка</h2><small>Профессиональный уход · живая очередь<br>Время работы: 08:00–21:00</small><span class="arrow">›</span></button>`}
+if(name==='Главное меню'){content.innerHTML=`
+<div class="home-intro">
+  <span class="home-kicker"><i></i> CAR WASH · ЖДАНОВИЧИ</span>
+  <h2>Уход, который<br>видно с первого взгляда.</h2>
+  <p>Премиальный подход к чистоте автомобиля. Выберите свой формат обслуживания.</p>
+</div>
+<div class="home-grid">
+  <button class="home-tile" onclick="show('Мойка самообслуживания')">
+    <div class="home-tile-top"><span class="home-tile-icon">${icon('wash')}</span><span class="home-tile-tag">24/7 · 6 ПОСТОВ</span></div>
+    <div><h3>Самообслуживание</h3><p>Мойте в своём темпе, когда удобно.</p></div>
+    <div class="home-tile-bottom"><span>2,40 BYN / мин</span><span class="arrow">›</span></div>
+  </button>
+  <button class="home-tile manual" onclick="show('Ручная мойка')">
+    <div class="home-tile-top"><span class="home-tile-icon">${icon('rules')}</span><span class="home-tile-tag">08:00–21:00</span></div>
+    <div><h3>Ручная мойка</h3><p>Профессиональный уход и живая очередь.</p></div>
+    <div class="home-tile-bottom"><span>Посмотреть услуги</span><span class="arrow">›</span></div>
+  </button>
+</div>
+<div class="section-label">БЫСТРЫЙ ДОСТУП</div>
+<div class="home-quick">
+  <button onclick="show('Как нас найти')"><span class="menu-icon">${icon('location')}</span>Как нас найти</button>
+  <button onclick="show('Связь с администратором')"><span class="menu-icon">${icon('support')}</span>Связь с нами</button>
+</div>
+<div class="home-trust"><span><i></i> 6 постов самообслуживания</span><span><i></i> Оплата картой и наличными</span></div>
+`}
 else if(name==='Мойка самообслуживания'){content.innerHTML=back('Главное меню')+pages['Главное меню']}
 else if(name==='Ручная мойка'){content.innerHTML=back('Главное меню')+`<div class="page-body"><h3>Живая очередь</h3>Обслуживание без предварительной записи.</div>${menuItem('Прайс','Услуги и цены по типу автомобиля','rules')}${menuItem('Как нас найти','Адрес и маршрут','location')}${menuItem('Связь с администратором','Контакты комплекса','support')}`}
 else if(name==='Прайс'){content.innerHTML=back('Ручная мойка','Ручная мойка')+'<h2>Услуги и цены</h2>'+prices()}
