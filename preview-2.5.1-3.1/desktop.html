@@ -109,6 +109,7 @@ dialog.service-detail #c details.featured-wash{border:1px solid #ed873e;border-r
 
 dialog.service-detail #c .detail-body button.client-back{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;min-height:36px;margin:16px 0 0;padding:7px 13px;border:1px solid #b87948;border-radius:8px;background:#242424;color:#ffb56e;font-size:14px;line-height:20px;font-weight:600;box-shadow:none}
 dialog.service-detail #c .detail-body button.client-back svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#ff8a24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog .main-menu-back{display:none}dialog.service-detail .legacy-close{display:none}dialog.service-detail > .main-menu-back{display:inline-flex;position:static;align-items:center;gap:7px;width:auto;min-height:36px;padding:7px 13px;margin:0 0 10px;border:1px solid #b87948;border-radius:8px;background:#242424;color:#fff;font-size:14px;font-weight:600;line-height:20px}dialog.service-detail .main-menu-back svg{width:14px;height:14px;fill:none;stroke:#ff8a24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -132,26 +133,26 @@ dialog.service-detail #c .detail-body button.client-back svg{width:14px;height:1
   </section>
   <section class="service-grid" aria-label="Услуги CAR WASH">
     <button class="service-card photo-self" onclick="openPanel('self')">
-      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M34 6h19v7H38l-5 9H18l6-8h8l2-8ZM15 28l-9 9M24 29l-7 15M33 28l-1 17M40 28l5 16M47 27l9 11M8 44l-4 5M19 50l-2 6M31 51v6M47 51l4 5"/></svg>
+      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h24l8 8-8 8H20l-5 14H7l5-20H8zM39 29l15-12M54 17l4 4M58 12l3-3M59 27l3 2M51 8l1-4M24 38l-3 7"/></svg>
       <span class="service-tag">◷ 24/7</span>
       <span><span class="service-title">Мойка<br>самообслуживания</span><span class="service-desc">6 постов · Современное оборудование</span></span>
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
     </button>
     <button class="service-card photo-manual" onclick="openPanel('manual')">
-      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 43V28l13-5 8-13c3-4 8-2 7 2l-3 13 17-3c4-1 7 3 4 6l-9 5 9-1c4 0 5 5 2 7l-11 5 7-1c3 0 3 4 1 6l-18 7-14-5H8Z"/><circle cx="45" cy="10" r="4"/><circle cx="56" cy="4" r="3"/></svg>
+      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="8" width="43" height="20" rx="5"/><path d="M14 28v12l9 12h17l13-12c3-3 0-7-4-5l-8 5V28M23 28v10M32 28v10M14 15h3m9 5h3m10-5h3"/></svg>
       <span class="service-tag">◷ 08:00–21:00</span>
       <span><span class="service-title">Ручная мойка</span><span class="service-desc">Профессиональный уход за вашим автомобилем</span></span>
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
     </button>
     <button class="service-card photo-tire" onclick="openPanel('tire')">
       <span class="service-tag">◷ 08:00–20:00</span>
-      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="12"/><path d="M32 6v11M32 47v11M6 32h11M47 32h11"/></svg>
+      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="5"/><path d="M32 13v14m18-1-13 4m6 17-8-11m-14 11 8-11M14 26l13 4M18 9l4 5M46 9l-4 5M9 44l5-3m41 3-5-3M29 59v-7"/></svg>
       <span><span class="service-title">Шиномонтаж</span><span class="service-desc">Обслуживание колёс вашего автомобиля</span></span>
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
     </button>
     <button class="service-card photo-oil" onclick="openPanel('oil')">
       <span class="service-tag">Пн–Пт · 08:00–17:00</span>
-      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M8 24h24l10 10 15-8v14H43L32 50H8zM14 24V13h16v11M57 46c-5 7-5 12 0 12s5-5 0-12z"/></svg>
+      <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 27h26l8 7 12-13 3 4-14 22H12zM12 30H6v15h6M20 27V17h15v10M25 17v-5h7M56 43c-2 4-5 7-5 10a5 5 0 0 0 10 0c0-3-3-6-5-10Z"/></svg>
       <span><span class="service-title">Экспресс-замена масла</span><span class="service-desc">Замена моторного масла</span></span>
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
     </button>
@@ -160,7 +161,7 @@ dialog.service-detail #c .detail-body button.client-back svg{width:14px;height:1
   <section class="review-strip" aria-label="Отзывы о мойке самообслуживания"><div><div class="review-stars" aria-label="5 из 5">★★★★★ <strong>5,0</strong></div><span>Мойка самообслуживания · более 1 400 оценок на Яндекс Картах</span></div><a href="https://yandex.by/maps/org/car_wash/161268924897/" target="_blank" rel="noopener noreferrer">Читать отзывы ↗</a></section><footer class="location-footer"><span>Ждановичи, Кольцевая, 19</span><button type="button" class="contact" onclick="openPanel('location')">Как нас найти</button></footer>
 </main>
 </div>
-<dialog id="d"><h2 id="t"></h2><div id="c"></div><button type="button" onclick="d.close()">Закрыть</button></dialog>
+<dialog id="d"><button class="main-menu-back" type="button" onclick="d.close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5 M12 5l-7 7 7 7"/></svg>В главное меню</button><h2 id="t"></h2><div id="c"></div><button class="legacy-close" type="button" onclick="d.close()">Закрыть</button></dialog>
 <script>
 const d=document.getElementById('d'),t=document.getElementById('t'),c=document.getElementById('c');
 const icons={card:`<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/>`,timer:`<circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6M12 2v3"/>`,rules:`<rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6M9 19h4"/>`,wash:`<path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/><path d="M9 15a3 3 0 0 0 3 3"/>`,location:`<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>`,support:`<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M19 19c0 2-3 3-7 3"/>`};
