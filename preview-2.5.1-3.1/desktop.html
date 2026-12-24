@@ -128,11 +128,13 @@ dialog a{color:var(--orange);display:block;margin:12px 0}
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
     </button>
     <button class="service-card photo-tire" onclick="openPanel('tire')">
+      <span class="service-tag">◷ 08:00–20:00</span>
       <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="12"/><path d="M32 6v11M32 47v11M6 32h11M47 32h11"/></svg>
       <span><span class="service-title">Шиномонтаж</span><span class="service-desc">Обслуживание колёс вашего автомобиля</span></span>
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
     </button>
     <button class="service-card photo-oil" onclick="openPanel('oil')">
+      <span class="service-tag">Пн–Пт · 08:00–17:00</span>
       <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M8 24h24l10 10 15-8v14H43L32 50H8zM14 24V13h16v11M57 46c-5 7-5 12 0 12s5-5 0-12z"/></svg>
       <span><span class="service-title">Экспресс-замена масла</span><span class="service-desc">Замена моторного масла</span></span>
       <span class="service-action">Подробнее <span aria-hidden="true">→</span></span>
@@ -151,15 +153,15 @@ dialog a{color:var(--orange);display:block;margin:12px 0}
 <script>
 const d=document.getElementById('d'),t=document.getElementById('t'),c=document.getElementById('c');
 const data={
-  services:['Услуги','Мойка самообслуживания: 6 постов, 24/7, 2,40 BYN за минуту.<p>Ручная мойка: 08:00–21:00.</p><p>Шиномонтаж и экспресс-замена масла: стоимость и режим работы уточняйте у администратора.</p>'],
+  services:['Услуги','Мойка самообслуживания: 6 постов, 24/7, 2,40 BYN за минуту.<p>Ручная мойка: 08:00–21:00.</p><p>Шиномонтаж: ежедневно, 08:00–20:00. Экспресс-замена масла: Пн–Пт, 08:00–17:00. Стоимость уточняйте у администратора.</p>'],
   benefits:['Преимущества','На мойке самообслуживания доступна оплата картой, купюрами и монетами. Клиентская карта: 5 BYN, посекундная тарификация, пауза, 7% кэшбэк за каждые 100 BYN пополнений.'],
   rules:['Правила','Ознакомьтесь с полными правилами в действующей мобильной версии. <a href="https://avcarwash24-png.github.io/CARWASH/">Открыть действующую версию</a>'],
   location:['Как нас найти','Ждановичи, Кольцевая, 19. <a href="https://yandex.by/maps/?text=Ждановичи%20Кольцевая%2019">Яндекс Карты</a>'],
   contact:['Связь с нами','<p>Администратор: 08:00–21:00</p><a href="tel:+375293036076">+375 29 303-60-76</a><a href="https://www.instagram.com/av.carwash/">Instagram @av.carwash</a>'],
   self:['Мойка самообслуживания','24/7 · 6 постов · 2,40 BYN/мин. <a href="https://avcarwash24-png.github.io/CARWASH/">Программы, правила и клиентская карта</a>'],
   manual:['Ручная мойка','08:00–21:00. Живая очередь. <a href="https://avcarwash24-png.github.io/CARWASH/">Услуги и цены в действующей версии</a>'],
-  tire:['Шиномонтаж','Стоимость, график работы и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>'],
-  oil:['Экспресс-замена масла','Стоимость, график работы и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>']
+  tire:['Шиномонтаж','Ежедневно, 08:00–20:00. Стоимость и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>'],
+  oil:['Экспресс-замена масла','Понедельник–пятница, 08:00–17:00. Суббота и воскресенье — выходные. Стоимость и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>']
 };
 function openPanel(k){if(!data[k])return;t.textContent=data[k][0];c.innerHTML=data[k][1];d.showModal()}
 </script>
