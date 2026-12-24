@@ -105,6 +105,7 @@ dialog.service-detail #c .detail-nav{position:sticky;top:0;z-index:3;display:fle
 dialog #c .route-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:20px}dialog #c .route-actions a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid #ffffff35;border-radius:10px;background:#242424;color:#f5f5f5;text-decoration:none;font-weight:600}dialog #c .route-actions a span:last-child{color:#ffb56e}dialog #c .route-actions a:hover{border-color:#ffb56e}
 dialog.service-detail #c details.featured-wash{border:1px solid #ed873e;border-radius:8px;background:#141414e8}
 .benefits .benefit-item{cursor:default;pointer-events:none;box-sizing:border-box}.benefits .benefit-item:hover{transform:none}
+.review-strip{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 20px;margin:18px 0;background:#191919;border:1px solid #ffffff30;border-radius:12px;color:#eee}.review-stars{color:#ff9b50;font-size:23px;letter-spacing:2px}.review-stars strong{color:white;letter-spacing:0;margin-left:8px}.review-strip span{font-size:14px}.review-strip a{color:#fff;text-decoration:none;border:1px solid #ffffff40;padding:10px 16px;border-radius:8px;background:#242424}
 </style>
 </head>
 <body>
@@ -153,7 +154,7 @@ dialog.service-detail #c details.featured-wash{border:1px solid #ed873e;border-r
     </button>
   </section>
   
-  <footer class="location-footer"><span>Ждановичи, Кольцевая, 19</span><button type="button" class="contact" onclick="openPanel('location')">Как нас найти</button></footer>
+  <section class="review-strip" aria-label="Отзывы о мойке самообслуживания"><div><div class="review-stars" aria-label="5 из 5">★★★★★ <strong>5,0</strong></div><span>Мойка самообслуживания · более 1 400 оценок на Яндекс Картах</span></div><a href="https://yandex.by/maps/org/car_wash/161268924897/" target="_blank" rel="noopener noreferrer">Читать отзывы ↗</a></section><footer class="location-footer"><span>Ждановичи, Кольцевая, 19</span><button type="button" class="contact" onclick="openPanel('location')">Как нас найти</button></footer>
 </main>
 </div>
 <dialog id="d"><h2 id="t"></h2><div id="c"></div><button type="button" onclick="d.close()">Закрыть</button></dialog>
