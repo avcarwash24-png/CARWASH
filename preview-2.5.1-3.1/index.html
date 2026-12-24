@@ -11,11 +11,10 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101112}
 #view{display:block;width:100%;height:100%;height:100dvh;border:0;color-scheme:dark}
 noscript{display:block;padding:20px;color:white;font:16px/1.5 system-ui}
 noscript a{display:block;color:#ff812c;margin:12px 0}
-#modebar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;background:#101112;color:#fff;font:12px system-ui;box-sizing:border-box}#modebar button{border:1px solid #555;border-radius:8px;background:#222;color:white;padding:7px 10px;cursor:pointer}#modebar button[aria-pressed=true]{background:#ff812c;color:#101112;border-color:#ff812c}body{display:flex;flex-direction:column}#view{flex:1;min-height:0;height:auto}
+body{display:flex;flex-direction:column}#view{flex:1;min-height:0;height:auto;transition:opacity .18s ease}#view.switching{opacity:.12}@media(prefers-reduced-motion:reduce){#view{transition:none}}
 </style>
 </head>
 <body>
-<nav id="modebar" aria-label="Версия сайта"><button data-mode="auto">Авто</button><button data-mode="mobile">Мобильная</button><button data-mode="desktop">Полная</button></nav>
 <iframe id="view" title="CAR WASH"></iframe>
 <noscript><p>Выберите версию CAR WASH:</p><a href="mobile.html">Мобильная 2.5.1</a><a href="desktop.html">Компьютерная 3.1</a></noscript>
 <script>
@@ -23,13 +22,27 @@ const screenMode=window.matchMedia('(min-width: 900px)');
 const frame=document.getElementById('view');
 let selected='';
 let mode='auto';try{const saved=localStorage.getItem('carwash-preview-mode');if(['auto','mobile','desktop'].includes(saved))mode=saved}catch(e){}
-const buttons=document.querySelectorAll('#modebar button');
-buttons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{localStorage.setItem('carwash-preview-mode',mode)}catch(e){}adapt()}));
+const style=`
+#cw-mode-wrap{display:flex;justify-content:center;padding:8px 12px;background:transparent}
+#cw-modebar{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,310px);padding:3px;border:1px solid #ffffff24;border-radius:999px;background:#18191b;isolation:isolate;box-sizing:border-box}
+#cw-modebar:before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:999px;background:#ff812c;transform:translateX(calc(var(--mode-index,0)*100%));transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+#cw-modebar button{appearance:none;border:0;background:transparent;color:#eee;font:600 12px/1.2 system-ui;padding:8px 4px;cursor:pointer;white-space:nowrap;border-radius:999px;transition:color .2s}
+#cw-modebar button[aria-pressed=true]{color:#101112}
+#cw-modebar button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#cw-modebar:before,#cw-modebar button{transition:none}}
+`;
+function sync(){const d=frame.contentDocument;const nav=d?.getElementById('cw-modebar');if(!nav)return;nav.style.setProperty('--mode-index',['auto','mobile','desktop'].indexOf(mode));nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))}
+function mount(){const d=frame.contentDocument;const header=d?.querySelector('header');if(!header)return;const s=d.createElement('style');s.textContent=style;d.head.append(s);const wrap=d.createElement('div');wrap.id='cw-mode-wrap';wrap.innerHTML='<nav id="cw-modebar" aria-label="Версия сайта"><button type="button" data-mode="auto">Авто</button><button type="button" data-mode="mobile">Мобильная</button><button type="button" data-mode="desktop">Полная</button></nav>';header.after(wrap);wrap.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{localStorage.setItem('carwash-preview-mode',mode)}catch(e){}sync();adapt()}));sync()}
+let pending=0;
+frame.addEventListener('load',()=>{mount();frame.classList.remove('switching')});
 function adapt(){
-  const desktop=mode==='desktop'||(mode==='auto'&&screenMode.matches);
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  const next=desktop?'desktop.html?v=20261224-landline-cashdesk':'mobile.html?v=20261224-service-facts';
-  if(next!==selected){selected=next;frame.src=next;frame.title=desktop?'CAR WASH — 3.1':'CAR WASH — 2.5.1'}
+ const desktop=mode==='desktop'||(mode==='auto'&&screenMode.matches);
+ const next=desktop?'desktop.html?v=20261224-minimal-icons':'mobile.html?v=20261224-service-facts';
+ clearTimeout(pending);
+ if(next===selected){frame.classList.remove('switching');sync();return}
+ const load=()=>{selected=next;frame.src=next;frame.title=desktop?'CAR WASH — 3.1':'CAR WASH — 2.5.1'};
+ if(!selected){load();return}
+ frame.classList.add('switching');pending=setTimeout(load,window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:180)
 }
 if(screenMode.addEventListener)screenMode.addEventListener('change',adapt);else screenMode.addListener(adapt);
 adapt();
