@@ -23,16 +23,19 @@ const frame=document.getElementById('view');
 let selected='';
 let mode='auto';try{const saved=localStorage.getItem('carwash-preview-mode');if(['auto','mobile','desktop'].includes(saved))mode=saved}catch(e){}
 const style=`
-#cw-mode-wrap{display:flex;justify-content:center;padding:8px 12px;background:transparent}
-#cw-modebar{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,310px);padding:3px;border:1px solid #ffffff24;border-radius:999px;background:#18191b;isolation:isolate;box-sizing:border-box}
-#cw-modebar:before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:999px;background:#ff812c;transform:translateX(calc(var(--mode-index,0)*100%));transition:transform .24s cubic-bezier(.2,.8,.2,1)}
-#cw-modebar button{appearance:none;border:0;background:transparent;color:#eee;font:600 12px/1.2 system-ui;padding:8px 4px;cursor:pointer;white-space:nowrap;border-radius:999px;transition:color .2s}
-#cw-modebar button[aria-pressed=true]{color:#101112}
+#cw-mode-wrap{display:flex;justify-content:flex-end;align-items:center;min-width:0;padding:0;background:transparent;box-sizing:border-box}
+#cw-modebar{display:flex;justify-content:flex-end;gap:4px;max-width:100%;flex-wrap:wrap}
+#cw-modebar button{appearance:none;border:1px solid #555;border-radius:7px;background:#222;color:#eee;font:600 11px/1.2 system-ui;padding:6px 8px;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+#cw-modebar button[aria-pressed=true]{background:#ff812c;border-color:#ff812c;color:#101112}
 #cw-modebar button:focus-visible{outline:2px solid white;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#cw-modebar:before,#cw-modebar button{transition:none}}
+header.topbar #cw-mode-wrap{margin-left:auto;flex:0 1 auto}
+header.topbar .links{flex-shrink:0}
+header:not(.topbar) #cw-mode-wrap{width:100%;margin:0 0 10px}
+@media(max-width:800px){header.topbar{flex-wrap:wrap;gap:8px}header.topbar #cw-mode-wrap{margin-left:auto}#cw-modebar button{padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){#cw-modebar button{transition:none}}
 `;
 function sync(){const d=frame.contentDocument;const nav=d?.getElementById('cw-modebar');if(!nav)return;nav.style.setProperty('--mode-index',['auto','mobile','desktop'].indexOf(mode));nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))}
-function mount(){const d=frame.contentDocument;const header=d?.querySelector('header');if(!header)return;const s=d.createElement('style');s.textContent=style;d.head.append(s);const wrap=d.createElement('div');wrap.id='cw-mode-wrap';wrap.innerHTML='<nav id="cw-modebar" aria-label="Версия сайта"><button type="button" data-mode="auto">Авто</button><button type="button" data-mode="mobile">Мобильная</button><button type="button" data-mode="desktop">Полная</button></nav>';header.after(wrap);wrap.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{localStorage.setItem('carwash-preview-mode',mode)}catch(e){}sync();adapt()}));sync()}
+function mount(){const d=frame.contentDocument;const header=d?.querySelector('header');if(!header)return;const s=d.createElement('style');s.textContent=style;d.head.append(s);const wrap=d.createElement('div');wrap.id='cw-mode-wrap';wrap.innerHTML='<nav id="cw-modebar" aria-label="Версия сайта"><button type="button" data-mode="auto">Авто</button><button type="button" data-mode="mobile">Мобильная</button><button type="button" data-mode="desktop">Полная</button></nav>';const links=header.querySelector('.links');if(links){header.insertBefore(wrap,links)}else{header.prepend(wrap)}wrap.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{localStorage.setItem('carwash-preview-mode',mode)}catch(e){}sync();adapt()}));sync()}
 let pending=0;
 frame.addEventListener('load',()=>{mount();frame.classList.remove('switching')});
 function adapt(){
