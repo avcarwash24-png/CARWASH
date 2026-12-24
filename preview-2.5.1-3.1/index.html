@@ -28,7 +28,7 @@ buttons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{local
 function adapt(){
   const desktop=mode==='desktop'||(mode==='auto'&&screenMode.matches);
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  const next=desktop?'desktop.html?v=20261224-scroll-contrast':'mobile.html?v=20261224-polish';
+  const next=desktop?'desktop.html?v=20261224-direct-prices':'mobile.html?v=20261224-polish';
   if(next!==selected){selected=next;frame.src=next;frame.title=desktop?'CAR WASH — 3.1':'CAR WASH — 2.5.1'}
 }
 if(screenMode.addEventListener)screenMode.addEventListener('change',adapt);else screenMode.addListener(adapt);
