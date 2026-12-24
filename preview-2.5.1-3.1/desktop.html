@@ -191,7 +191,7 @@ const data={
   tire:['Шиномонтаж','Ежедневно, 08:00–20:00. Стоимость и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>'],
   oil:['Экспресс-замена масла','Понедельник–пятница, 08:00–17:00. Суббота и воскресенье — выходные. Стоимость и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>']
 };
-let detailMode='';function show(name){if(name==='Прайс'){t.textContent='Услуги и цены';c.innerHTML='<button onclick="openPanel(\'manual\')">Назад</button>'+prices();return}if(!pages[name])return;t.textContent=name;c.innerHTML='<button onclick="openPanel(\'self\')">К меню мойки</button>'+pages[name];}function openPanel(k){if(!data[k])return;detailMode=k;d.className=['self','manual','tire','oil'].includes(k)?'service-detail photo-'+k:'';t.textContent=data[k][0];c.innerHTML=k==='self'?pages['Главное меню']:k==='manual'?'<p>08:00–21:00. Живая очередь.</p><button onclick="show(\'Прайс\')">Услуги и цены</button>':data[k][1];if(!d.open)d.showModal()}
+let detailMode='';function show(name){if(name==='Прайс'){t.textContent='Ручная мойка — услуги и цены';c.innerHTML='<p>08:00–21:00 · Живая очередь.</p>'+prices();return}if(!pages[name])return;t.textContent=name;c.innerHTML='<button onclick="openPanel(\'self\')">К меню мойки</button>'+pages[name];}function openPanel(k){if(!data[k])return;detailMode=k;d.className=['self','manual','tire','oil'].includes(k)?'service-detail photo-'+k:'';t.textContent=k==='manual'?'Ручная мойка — услуги и цены':data[k][0];c.innerHTML=k==='self'?pages['Главное меню']:k==='manual'?'<p>08:00–21:00 · Живая очередь.</p>'+prices():data[k][1];if(!d.open)d.showModal()}
 </script>
 </body>
 </html>
