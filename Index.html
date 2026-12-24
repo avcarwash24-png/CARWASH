@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101112">
 <title>CAR WASH</title>
+
 <style>
 :root {
   --bg: #101112;
@@ -14,9 +15,11 @@
   --text: #f5f5f5;
   --muted: #a9adb1;
 }
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -24,42 +27,52 @@ body {
   font: 16px/1.55 system-ui, -apple-system, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
+
 main {
   max-width: 540px;
   margin: auto;
   padding: 20px 16px;
 }
+
 header {
   text-align: center;
   padding: 14px 0 25px;
 }
+
 header svg {
   max-width: 85%;
 }
+
 h1 {
   font-size: 38px;
   margin: 0;
   font-weight: 900;
   letter-spacing: 3px;
 }
+
 h2 {
   font-size: 25px;
   margin: 22px 0 16px;
   line-height: 1.25;
 }
+
 h3 {
   font-size: 20px;
   margin: 24px 0 10px;
 }
+
 h3, b {
   color: var(--orange);
 }
+
 small {
   color: var(--muted);
 }
+
 p {
   margin: 12px 0;
 }
+
 .status {
   display: flex;
   justify-content: center;
@@ -69,6 +82,7 @@ p {
   font-size: 13px;
   color: #c9ccce;
 }
+
 .status-dot {
   width: 8px;
   height: 8px;
@@ -76,6 +90,7 @@ p {
   background: #65b98a;
   box-shadow: 0 0 10px #65b98555;
 }
+
 button, a {
   display: block;
   width: 100%;
@@ -92,14 +107,17 @@ button, a {
   transition: transform .15s ease,
               background .15s ease;
 }
+
 button:active, a:active {
   transform: scale(.98);
 }
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
+
 .promo {
   background: var(--orange);
   color: #171717;
@@ -108,32 +126,38 @@ a:focus-visible {
   border-radius: 20px;
   margin-bottom: 14px;
 }
+
 .promo-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
+
 .promo strong {
   font-size: 29px;
   font-weight: 900;
   letter-spacing: -.7px;
 }
+
 .promo-label {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: .5px;
 }
+
 .promo-description {
   margin-top: 10px;
   font-size: 14px;
   line-height: 1.4;
   color: #302014;
 }
+
 .price-card {
   padding: 20px;
   border-radius: 20px;
 }
+
 .price-label {
   display: flex;
   align-items: center;
@@ -143,22 +167,26 @@ a:focus-visible {
   font-weight: 700;
   letter-spacing: 1px;
 }
+
 .price-row {
   display: flex;
   align-items: baseline;
   gap: 9px;
   margin-top: 8px;
 }
+
 .price-value {
   font-size: 40px;
   font-weight: 850;
   color: var(--orange);
   line-height: 1.15;
 }
+
 .price-unit {
   color: #c9ccce;
   font-size: 15px;
 }
+
 .section-label {
   margin: 24px 2px 10px;
   font-size: 11px;
@@ -166,6 +194,7 @@ a:focus-visible {
   letter-spacing: 1.5px;
   color: var(--muted);
 }
+
 .menu-item {
   display: flex;
   align-items: center;
@@ -173,6 +202,7 @@ a:focus-visible {
   padding: 13px;
   min-height: 76px;
 }
+
 .menu-icon {
   width: 45px;
   height: 45px;
@@ -184,27 +214,32 @@ a:focus-visible {
   background: #38291f;
   color: var(--orange);
 }
+
 .menu-text {
   flex: 1;
   min-width: 0;
 }
+
 .menu-title {
   font-size: 15px;
   font-weight: 650;
   line-height: 1.3;
 }
+
 .menu-description {
   font-size: 12px;
   color: var(--muted);
   margin-top: 4px;
   line-height: 1.35;
 }
+
 .arrow {
   color: #777b80;
   font-size: 26px;
   font-weight: 300;
   margin-left: auto;
 }
+
 .icon {
   width: 23px;
   height: 23px;
@@ -215,20 +250,41 @@ a:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
 .promo .icon {
   width: 35px;
   height: 35px;
 }
+
 .price-label .icon {
   color: var(--orange);
 }
+
 .back {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   background: transparent;
-  border: 1px solid var(--border);
-  color: var(--muted);
+  border: 2px solid var(--orange);
+  border-radius: 14px;
+  color: var(--text);
   padding: 12px 15px;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 700;
 }
+
+.back-arrow {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--orange);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .page-body {
   background: var(--card);
   border: 1px solid var(--border);
@@ -236,13 +292,16 @@ a:focus-visible {
   padding: 18px;
   overflow-wrap: break-word;
 }
+
 .page-body > h3:first-child {
   margin-top: 0;
 }
+
 .page-body button,
 .page-body a {
   background: #2b2d30;
 }
+
 .page-body a.phone-link {
   display: inline;
   width: auto;
@@ -255,6 +314,7 @@ a:focus-visible {
   font: inherit;
   text-decoration: none;
 }
+
 .warn {
   border-left: 4px solid #ff7777;
   padding: 14px;
@@ -262,6 +322,7 @@ a:focus-visible {
   border-radius: 0 10px 10px 0;
   margin: 16px 0;
 }
+
 .client {
   border: 1px solid #777;
   border-radius: 18px;
@@ -277,15 +338,19 @@ a:focus-visible {
   min-height: 170px;
   margin: 0 auto 20px;
 }
+
 .client strong {
   font-size: 32px;
 }
+
 ol, ul {
   padding-left: 23px;
 }
+
 li {
   margin: 12px 0;
 }
+
 footer {
   text-align: center;
   color: #777b80;
@@ -295,6 +360,7 @@ footer {
   font-size: 12px;
   letter-spacing: .7px;
 }
+
 input {
   max-width: 100%;
   padding: 10px;
@@ -305,10 +371,12 @@ input {
   color: var(--text);
   font: inherit;
 }
+
 #copyStatus {
   color: var(--orange);
   font-size: 14px;
 }
+
 @media (prefers-reduced-motion: reduce) {
   button, a {
     transition: none;
@@ -316,63 +384,87 @@ input {
 }
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
+
 <svg viewBox="0 0 340 70"
      width="250"
      aria-hidden="true">
+
 <path
 d="M15 65 Q48 32 120 35 Q178 0 225 18 L282 35 L318 43 L329 65 M36 62 Q55 35 112 45 Q156 53 215 40 M249 55 Q272 32 294 54"
 stroke="white"
 stroke-width="3"
 fill="none"
 stroke-linecap="round"/>
+
 <path
 d="M16 62 L35 49 L38 53 L18 67 Z M300 44 L316 46 L325 60 Z"
 fill="#ff812c"/>
+
 </svg>
+
 <h1>CAR WASH</h1>
+
 <small>Автомойка самообслуживания</small>
+
 <div class="status">
   <span class="status-dot"></span>
   Круглосуточно 24/7 · 6 постов
 </div>
+
 </header>
+
 <section id="content"></section>
+
 <footer>CAR WASH • Ждановичи</footer>
+
 </main>
+
 <script>
+
 const icons = {
+
 card: `
 <rect x="2" y="5" width="20" height="14" rx="3"/>
 <path d="M2 10h20M6 15h4"/>
 `,
+
 timer: `
 <circle cx="12" cy="13" r="8"/>
 <path d="M12 9v5l3 2M9 2h6M12 2v3"/>
 `,
+
 rules: `
 <rect x="5" y="4" width="14" height="18" rx="2"/>
 <rect x="9" y="2" width="6" height="4" rx="1"/>
 <path d="M9 11h6M9 15h6M9 19h4"/>
 `,
+
 wash: `
 <path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/>
 <path d="M9 15a3 3 0 0 0 3 3"/>
 `,
+
 location: `
 <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
 <circle cx="12" cy="10" r="3"/>
 `,
+
 support: `
 <path d="M3 14v-2a9 9 0 0 1 18 0v2"/>
 <rect x="3" y="12" width="4" height="7" rx="2"/>
 <rect x="17" y="12" width="4" height="7" rx="2"/>
 <path d="M19 19c0 2-3 3-7 3"/>
 `
+
 };
+
 function icon(name) {
+
 return `
 <svg class="icon"
 viewBox="0 0 24 24"
@@ -380,419 +472,636 @@ aria-hidden="true">
 ${icons[name] || ''}
 </svg>
 `;
+
 }
+
 function menuItem(name, description, symbol) {
+
 return `
 <button class="menu-item"
 onclick="show('${name}')">
+
 <span class="menu-icon">
 ${icon(symbol)}
 </span>
+
 <span class="menu-text">
+
 <div class="menu-title">
 ${name}
 </div>
+
 <div class="menu-description">
 ${description}
 </div>
+
 </span>
+
 <span class="arrow">›</span>
+
 </button>
 `;
+
 }
+
 const pages = {
+
 "Главное меню": `
+
 <button class="promo"
 onclick="show('Кэшбэк')">
+
 <div class="promo-top">
 <strong>7% КЭШБЭК</strong>
 ${icon('card')}
 </div>
+
 <div class="promo-label">
 ПО КЛИЕНТСКОЙ КАРТЕ
 </div>
+
 <div class="promo-description">
 7 рублей за каждые 100 рублей
 пополнения клиентской карты.
 </div>
+
 </button>
+
 <button class="price-card"
 onclick="show('Стоимость мойки')">
+
 <div class="price-label">
 СТОИМОСТЬ МОЙКИ
 ${icon('timer')}
 </div>
+
 <div class="price-row">
 <span class="price-value">2,40</span>
 <span class="price-unit">BYN / мин</span>
 <span class="arrow">›</span>
 </div>
+
 </button>
+
 <div class="section-label">
 ИНФОРМАЦИЯ
 </div>
+
 ${menuItem(
 'Правила пользования',
 'Перед началом мойки',
 'rules'
 )}
+
 ${menuItem(
 'Программы мойки',
 '5 режимов для вашего автомобиля',
 'wash'
 )}
+
 ${menuItem(
 'Клиентская карта',
 'Покупка, пополнение и преимущества',
 'card'
 )}
+
 ${menuItem(
 'Как нас найти',
 'Адрес и построение маршрута',
 'location'
 )}
+
 ${menuItem(
 'Связь с администратором',
 'Помощь и консультация',
 'support'
 )}
+
 `,
+
 "Программы мойки": `
+
 <h3>1. Предварительная мойка</h3>
+
 Нанесите шампунь на всю поверхность кузова
 для размягчения сильных загрязнений.
 Расстояние: 20–30 см.
+
 <h3>2. Активная пена</h3>
+
 Специальный состав для удаления загрязнений.
 Расстояние: 25 см.
+
 <p class="warn">
+
 ПИСТОЛЕТ №2: правый, с красным шлангом.
+
 Смойте пену программой №3 не позднее чем
 через 1 минуту после нанесения.
+
 </p>
+
 <h3>3. Смыв</h3>
+
 Удалите остатки загрязнений и моющих средств
 чистой водой под высоким давлением.
 Расстояние: 30 см.
+
 <h3>4. Воск</h3>
+
 Защищает лакокрасочное покрытие
 от загрязнений и атмосферных факторов,
 придаёт блеск.
 Расстояние: 40 см.
+
 <h3>5. Блеск + лёгкая сушка</h3>
+
 Деминерализованная вода предотвращает
 появление пятен и разводов при высыхании
 автомобиля, придаёт блеск и облегчает сушку.
 Расстояние: 35 см.
+
 `,
+
 "Правила пользования": `
+
 <small>
 Утверждены приказом директора
 ООО «Акватик-Юнион»
 </small>
+
 <p>
 Перед началом работы ознакомьтесь с правилами.
 После оплаты вы подтверждаете ознакомление
 с ними.
 </p>
+
 <b>Стоимость минуты: 2,40 BYN</b>
+
 <ol>
+
 <li>
 Перед началом работы возьмите в руки пистолет,
 чтобы избежать повреждения автомобиля.
 </li>
+
 <li>
 Оплата монетами 50 коп., 1 и 2 руб.,
 купюрами 5, 10, 20 и 50 руб.
 или банковской картой.
 </li>
+
 <li>
 На табло отображается время работы оборудования.
 </li>
+
 <li>
 Аппарат сдачи не даёт, функция «ПАУЗА» отсутствует.
 </li>
+
 <li>
 Выберите любую программу. Во время работы
 программы можно менять в произвольном порядке.
 </li>
+
 <li>
 Программа №2 осуществляется правым пистолетом
 с красным шлангом.
 </li>
+
 <li>
 При отсутствии действий программа №1
 включается автоматически через 30 секунд
 после отображения времени.
 </li>
+
 </ol>
+
 <p>
 Для владельцев клиентских карт:
 списание времени можно остановить,
 извлекая карту.
 </p>
+
 <button onclick="show('Функция паузы')">
 Подробнее о паузе
 </button>
+
 <button onclick="show('Запрещено')">
 Запрещено
 </button>
+
 `,
+
 "Запрещено": `
+
 <ul>
+
 <li>
 Использовать пистолет высокого давления
 без включения программы мойки.
 </li>
+
 <li>
 Мыть двигатель, подкапотное пространство,
 снятые запчасти и детали автомобиля.
 </li>
+
 <li>
 Пользоваться щётками, губками, тряпками.
 </li>
+
 <li>
 Использовать посторонние моющие средства.
 </li>
+
 <li>
 Сорить. Мусор необходимо выбрасывать в урну.
 </li>
+
 <li>
 Мыть автомобиль за пределами поста.
 </li>
+
 </ul>
+
 <p>
 Моющие средства не должны попадать на асфальт.
 </p>
+
 <p>
 В случае нарушения клиентом действующих правил
 администрация ответственности не несёт.
 Аренда оборудования прекращается,
 уплаченные денежные средства не возвращаются.
 </p>
+
 `,
+
 "Клиентская карта": `
+
 <div class="client">
+
 <b>CAR WASH</b>
+
 <p>CLIENT CARD</p>
+
 <strong>7%</strong>
+
 </div>
+
 <h3>Мойте без спешки!</h3>
+
 <p>
 Посекундная тарификация, функция паузы
 и накопительный кэшбэк 7%.
 </p>
+
 <button onclick="show('Где купить карту')">
 Где купить карту • 5 BYN
 </button>
+
 <button onclick="show('Пополнение карты')">
 Как пополнить карту
 </button>
+
 <button onclick="show('Функция паузы')">
 Как пользоваться паузой
 </button>
+
 <button onclick="show('Кэшбэк')">
 Условия кэшбэка
 </button>
+
 `,
+
 "Где купить карту": `
+
 <h3>5 BYN</h3>
+
 На кассе в здании оформления заказов
 рядом с автомойкой.
+
 <p>Касса: 08:00–21:00.</p>
+
 <button onclick="show('Пополнение карты')">
 Как пополнить карту
 </button>
+
 `,
+
 "Пополнение карты": `
+
 На любом из шести постов.
+
 <h3>Способы пополнения</h3>
+
 Банковская карта.
+
 <p>Монеты: 50 коп., 1 и 2 руб.</p>
+
 <p>Купюры: 5, 10, 20 и 50 руб.</p>
+
 <b>Общая сумма пополнения не ограничена.</b>
+
 <ol>
+
 <li>
 Вставьте клиентскую карту в считыватель.
 </li>
+
 <li>
 Внесите необходимую сумму.
 Деньги можно вносить последовательно,
 не извлекая карту.
 </li>
+
 <li>
 На дисплее отображается внесённая сумма
 в рублях.
 </li>
+
 <li>
 После внесения всей суммы дождитесь
 окончания бегущей строки (20–40 секунд).
 </li>
+
 <li>
 На дисплее появится доступное время мойки.
 </li>
+
 </ol>
+
 <p class="warn">
 Не извлекайте карту до завершения пополнения!
 </p>
+
 <button onclick="show('Кэшбэк')">
 Условия кэшбэка
 </button>
+
 `,
+
 "Функция паузы": `
+
 <p>
 <b>
 Функция «Пауза» работает только с картой клиента.
 </b>
 </p>
+
 <ol>
+
 <li>
 Извлеките карту из считывателя.
 </li>
+
 <li>
 Мойка и списание времени остановятся.
 </li>
+
 <li>
 Для продолжения вставьте карту обратно.
 </li>
+
 <li>
 Нажмите кнопку нужной программы.
 </li>
+
 </ol>
+
 <p class="warn">
 Пока карта находится в считывателе,
 время списывается даже без использования
 программы мойки.
 </p>
+
 `,
+
 "Кэшбэк": `
+
 <h3>7% КЭШБЭК</h3>
+
 Получайте 7 рублей за каждые 100 рублей
 пополнений. Пополнения суммируются даже
 при посещении в разные дни.
+
 <h3>20 + 30 + 50 = 100 BYN → +7 BYN</h3>
+
 Остаток сверх 100 рублей учитывается
 в следующем цикле накопления.
+
 <button onclick="show('Пополнение карты')">
 Как пополнить карту
 </button>
+
 `,
+
 "Стоимость мойки": `
+
 <h3>2,40 BYN/мин</h3>
+
 <p>
+
 1 мин. — 2,40 BYN<br>
 3 мин. — 7,20 BYN<br>
 5 мин. — 12,00 BYN<br>
 10 мин. — 24,00 BYN
+
 </p>
+
 Для владельцев клиентских карт действует
 посекундная тарификация.
+
 <h3>Пылесос самообслуживания</h3>
+
 <p>
 Стоимость одной минуты — <b>1,20 BYN</b>.
 </p>
+
 <button onclick="show('Клиентская карта')">
 Преимущества карты
 </button>
+
 `,
+
 "Как нас найти": `
+
 Беларусь, Минский район,
 агрогородок Ждановичи,
 улица Кольцевая, 19.
+
 <p>
+
 Автомойка: 24/7.<br>
 Здание оформления заказов: 08:00–21:00.
+
 </p>
+
 <a href="https://yandex.by/maps/?text=Ждановичи%20Кольцевая%2019">
 Яндекс Карты
 </a>
+
 <a href="https://www.google.com/maps/dir/?api=1&destination=Ждановичи%20Кольцевая%2019%20Беларусь">
 Построить маршрут
 </a>
+
 `,
+
 "Связь с администратором": `
+
 <p>С 08:00 до 21:00</p>
+
 <h3>
 <a class="phone-link"
 href="tel:+375293036076">
 +375 29 303-60-76
 </a>
 </h3>
+
 Помощь по вопросам оплаты,
 пополнения и работы оборудования.
+
 <button type="button"
 onclick="copyPhone()">
 Скопировать номер
 </button>
+
 <p id="copyStatus"
 role="status"
 aria-live="polite"></p>
+
 <a href="https://www.instagram.com/av.carwash/">
 Instagram @av.carwash
 </a>
+
 `
+
 };
+
 async function copyPhone() {
+
 const n = '+375293036076';
+
 const status =
 document.getElementById('copyStatus');
+
 try {
+
 await navigator.clipboard.writeText(n);
+
 status.textContent = 'Номер скопирован';
+
 return;
+
 } catch(e) {}
+
 const field = document.createElement('textarea');
+
 field.value = n;
+
 field.setAttribute('readonly', '');
+
 field.style.position = 'fixed';
+
 field.style.opacity = '0';
+
 document.body.appendChild(field);
+
 field.select();
+
 field.setSelectionRange(0, n.length);
+
 let ok = false;
+
 try {
+
 ok = document.execCommand('copy');
+
 } catch(e) {}
+
 field.remove();
+
 if (ok) {
+
 status.textContent = 'Номер скопирован';
+
 } else {
+
 status.textContent =
 'Скопируйте номер вручную:';
+
 const input = document.createElement('input');
+
 input.value = n;
+
 input.readOnly = true;
+
 status.appendChild(input);
+
 input.focus();
+
 input.select();
+
 input.setSelectionRange(0, n.length);
+
 }
+
 }
+
 function show(name) {
+
 const content =
 document.getElementById('content');
+
 if (!Object.prototype.hasOwnProperty.call(
 pages, name
 )) {
+
 name = 'Главное меню';
+
 }
+
 if (name === 'Главное меню') {
+
 content.innerHTML = pages[name];
+
 } else {
+
 content.innerHTML = `
+
 <button class="back"
 onclick="show('Главное меню')">
-‹ Главное меню
+
+<svg class="back-arrow"
+viewBox="0 0 24 24"
+aria-hidden="true">
+<path d="M19 12H5M12 5l-7 7 7 7"/>
+</svg>
+
+<span>Главное меню</span>
+
 </button>
+
 <h2>${name}</h2>
+
 <div class="page-body">
+
 ${pages[name]}
+
 </div>
+
 `;
+
 }
+
 window.scrollTo(0, 0);
+
 }
+
 show('Главное меню');
+
 </script>
+
 </body>
 </html>
