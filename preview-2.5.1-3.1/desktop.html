@@ -57,6 +57,41 @@ dialog a{color:var(--orange);display:block;margin:12px 0}
 @media(max-width:900px){.topbar{flex-wrap:wrap}.nav{order:3;width:100%;justify-content:center}.hero-copy{width:85%}}
 @media(max-width:650px){.service-grid{grid-template-columns:1fr}.benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.benefits button{border:0}.nav{overflow:auto;justify-content:flex-start}.hero-copy{width:100%}.hero h1{font-size:34px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Final preview polish: clarity and scale, with the existing artwork. */
+.hero h1{max-width:100%;text-shadow:0 2px 20px #0009}
+.hero{background-position:center 50%}
+.service-card{background-position:50% 52%;contain:layout paint}
+.service-card::before{background:linear-gradient(90deg,#050505ef 0%,#080808c0 34%,#0808083b 68%,#08080805 100%)}
+.service-title,.service-desc{text-shadow:0 2px 8px #000a}
+.service-card > span:not(.service-tag):not(.service-action){width:100%;min-width:0}
+.service-title{max-width:92%}
+.service-action{flex-shrink:0}
+.service-tag{z-index:1}
+@media(min-width:901px) and (max-height:1050px){
+  .topbar{min-height:68px;padding-top:11px;padding-bottom:11px}
+  .hero{min-height:clamp(218px,27vh,335px);padding-top:22px;padding-bottom:22px}
+  .hero h1{font-size:clamp(34px,3.8vw,65px);margin:12px 0 16px}
+  .service-grid{gap:clamp(14px,1.65vw,27px);padding-bottom:24px}
+  .service-card{min-height:clamp(236px,28vh,325px);padding:clamp(18px,1.85vw,33px)}
+  .service-icon{width:clamp(36px,3.2vw,56px);height:clamp(36px,3.2vw,56px);margin-bottom:8px}
+  .service-title{font-size:clamp(22px,2.05vw,36px)}
+  .service-desc{font-size:clamp(13px,1.15vw,20px);margin:8px 0 14px}
+  .service-action{padding:11px clamp(18px,1.6vw,29px)}
+  .service-tag{top:18px;right:18px}
+  .benefits{padding-top:17px;padding-bottom:21px}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .brand{font-size:clamp(29px,3.4vw,38px)}
+  .topbar{gap:12px;padding-inline:3%}
+  .nav,.links{gap:10px}
+  .links a{min-width:24px}
+  .service-card{padding:20px}
+  .service-title{max-width:100%;font-size:23px}
+  .service-desc{max-width:80%}
+  .service-tag{top:14px;right:14px}
+}
+
 </style>
 </head>
 <body>
