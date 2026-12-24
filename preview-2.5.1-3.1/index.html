@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101112">
+<meta name="robots" content="noindex,nofollow">
+<title>CAR WASH — тестовая версия</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101112}
+#view{display:block;width:100%;height:100%;height:100dvh;border:0;color-scheme:dark}
+noscript{display:block;padding:20px;color:white;font:16px/1.5 system-ui}
+noscript a{display:block;color:#ff812c;margin:12px 0}
+</style>
+</head>
+<body>
+<iframe id="view" title="CAR WASH"></iframe>
+<noscript><p>Выберите версию CAR WASH:</p><a href="mobile.html">Мобильная 2.5.1</a><a href="desktop.html">Компьютерная 3.1</a></noscript>
+<script>
+const screenMode=window.matchMedia('(min-width: 900px)');
+const frame=document.getElementById('view');
+let selected='';
+function adapt(){
+  const next=screenMode.matches?'desktop.html':'mobile.html';
+  if(next!==selected){selected=next;frame.src=next;frame.title=screenMode.matches?'CAR WASH — 3.1':'CAR WASH — 2.5.1'}
+}
+if(screenMode.addEventListener)screenMode.addEventListener('change',adapt);else screenMode.addListener(adapt);
+adapt();
+</script>
+</body>
+</html>
