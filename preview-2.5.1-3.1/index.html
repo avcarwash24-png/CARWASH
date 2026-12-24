@@ -11,18 +11,25 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101112}
 #view{display:block;width:100%;height:100%;height:100dvh;border:0;color-scheme:dark}
 noscript{display:block;padding:20px;color:white;font:16px/1.5 system-ui}
 noscript a{display:block;color:#ff812c;margin:12px 0}
+#modebar{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;background:#101112;color:#fff;font:12px system-ui;box-sizing:border-box}#modebar button{border:1px solid #555;border-radius:8px;background:#222;color:white;padding:7px 10px;cursor:pointer}#modebar button[aria-pressed=true]{background:#ff812c;color:#101112;border-color:#ff812c}body{display:flex;flex-direction:column}#view{flex:1;min-height:0;height:auto}
 </style>
 </head>
 <body>
+<nav id="modebar" aria-label="Версия сайта"><button data-mode="auto">Авто</button><button data-mode="mobile">Мобильная</button><button data-mode="desktop">Полная</button></nav>
 <iframe id="view" title="CAR WASH"></iframe>
 <noscript><p>Выберите версию CAR WASH:</p><a href="mobile.html">Мобильная 2.5.1</a><a href="desktop.html">Компьютерная 3.1</a></noscript>
 <script>
 const screenMode=window.matchMedia('(min-width: 900px)');
 const frame=document.getElementById('view');
 let selected='';
+let mode='auto';try{const saved=localStorage.getItem('carwash-preview-mode');if(['auto','mobile','desktop'].includes(saved))mode=saved}catch(e){}
+const buttons=document.querySelectorAll('#modebar button');
+buttons.forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;try{localStorage.setItem('carwash-preview-mode',mode)}catch(e){}adapt()}));
 function adapt(){
-  const next=screenMode.matches?'desktop.html?v=20261224-polish':'mobile.html?v=20261224-polish';
-  if(next!==selected){selected=next;frame.src=next;frame.title=screenMode.matches?'CAR WASH — 3.1':'CAR WASH — 2.5.1'}
+  const desktop=mode==='desktop'||(mode==='auto'&&screenMode.matches);
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  const next=desktop?'desktop.html?v=20261224-polish':'mobile.html?v=20261224-polish';
+  if(next!==selected){selected=next;frame.src=next;frame.title=desktop?'CAR WASH — 3.1':'CAR WASH — 2.5.1'}
 }
 if(screenMode.addEventListener)screenMode.addEventListener('change',adapt);else screenMode.addListener(adapt);
 adapt();
