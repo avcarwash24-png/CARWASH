@@ -93,6 +93,7 @@ dialog a{color:var(--orange);display:block;margin:12px 0}
 }
 
 .location-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 4.5%;border-top:1px solid #7b4829;background:#090909}.location-footer span{color:#ddd}.location-footer .contact{color:var(--orange)}
+dialog.service-detail{width:min(760px,92vw);max-height:88vh;isolation:isolate;background-color:#171717;background-size:cover;background-position:center;overflow:auto}dialog.service-detail::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080808ed,#080808b8);pointer-events:none}dialog.service-detail #c{line-height:1.6}dialog.service-detail h2{text-shadow:0 2px 8px #000}
 </style>
 </head>
 <body>
@@ -163,7 +164,7 @@ const data={
   tire:['Шиномонтаж','Ежедневно, 08:00–20:00. Стоимость и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>'],
   oil:['Экспресс-замена масла','Понедельник–пятница, 08:00–17:00. Суббота и воскресенье — выходные. Стоимость и условия обслуживания уточняйте у администратора. <a href="tel:+375293036076">+375 29 303-60-76</a>']
 };
-function openPanel(k){if(!data[k])return;t.textContent=data[k][0];c.innerHTML=data[k][1];d.showModal()}
+function openPanel(k){if(!data[k])return;d.className=['self','manual','tire','oil'].includes(k)?'service-detail photo-'+k:'';t.textContent=data[k][0];c.innerHTML=data[k][1];d.showModal()}
 </script>
 </body>
 </html>
