@@ -110,6 +110,7 @@ dialog.service-detail #c details.featured-wash{border:1px solid #ed873e;border-r
 dialog.service-detail #c .detail-body button.client-back{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:0;min-height:36px;margin:16px 0 0;padding:7px 13px;border:1px solid #b87948;border-radius:8px;background:#242424;color:#ffb56e;font-size:14px;line-height:20px;font-weight:600;box-shadow:none}
 dialog.service-detail #c .detail-body button.client-back svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:#ff8a24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 dialog .main-menu-back{display:none}dialog.service-detail .legacy-close{display:none}dialog.service-detail > .main-menu-back{display:inline-flex;position:static;align-items:center;gap:7px;width:auto;min-height:36px;padding:7px 13px;margin:0 0 10px;border:1px solid #b87948;border-radius:8px;background:#242424;color:#fff;font-size:14px;font-weight:600;line-height:20px}dialog.service-detail .main-menu-back svg{width:14px;height:14px;fill:none;stroke:#ff8a24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.company-details{font-size:12px;line-height:1.65;color:#b8b8b8;letter-spacing:0;overflow-wrap:anywhere}.company-details strong{display:block;color:#eee;font-size:14px;margin-bottom:4px}.company-details a{color:#ff812c;text-decoration:none}.company-details a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -158,7 +159,7 @@ dialog .main-menu-back{display:none}dialog.service-detail .legacy-close{display:
     </button>
   </section>
   
-  <section class="review-strip" aria-label="Отзывы о мойке самообслуживания"><div><div class="review-stars" aria-label="5 из 5">★★★★★ <strong>5,0</strong></div><span>Мойка самообслуживания · более 1 400 оценок на Яндекс Картах</span></div><a href="https://yandex.by/maps/org/car_wash/161268924897/" target="_blank" rel="noopener noreferrer">Читать отзывы ↗</a></section><footer class="location-footer"><span>Ждановичи, Кольцевая, 19</span><button type="button" class="contact" onclick="openPanel('location')">Как нас найти</button></footer>
+  <section class="review-strip" aria-label="Отзывы о мойке самообслуживания"><div><div class="review-stars" aria-label="5 из 5">★★★★★ <strong>5,0</strong></div><span>Мойка самообслуживания · более 1 400 оценок на Яндекс Картах</span></div><a href="https://yandex.by/maps/org/car_wash/161268924897/" target="_blank" rel="noopener noreferrer">Читать отзывы ↗</a></section><footer class="location-footer"><div class="company-details"><strong>ООО «Акватик-Юнион»</strong><div>УНП 690637423 · ОКПО 295014386000</div><div>223028, Минская область, Минский район</div><div>а/г Ждановичи, ул. Кольцевая, 19</div><div>Тел. <a href="tel:+375175101062">+375 17 510-10-62</a> · тел./факс <a href="tel:+375175101082">+375 17 510-10-82</a></div><a href="mailto:avtomoyka-ynion@mail.ru">avtomoyka-ynion@mail.ru</a></div><button type="button" class="contact" onclick="openPanel('location')">Как нас найти</button></footer>
 </main>
 </div>
 <dialog id="d"><button class="main-menu-back" type="button" onclick="d.close()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5 M12 5l-7 7 7 7"/></svg>В главное меню</button><h2 id="t"></h2><div id="c"></div><button class="legacy-close" type="button" onclick="d.close()">Закрыть</button></dialog>
