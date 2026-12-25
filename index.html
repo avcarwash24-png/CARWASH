@@ -41,7 +41,7 @@ let pending=0;
 frame.addEventListener('load',()=>{mount();frame.classList.remove('switching')});
 function adapt(){
  const desktop=mode==='desktop'||(mode==='auto'&&screenMode.matches);
- const next=desktop?'production-3.1/desktop.html?v=20261224-production':'production-3.1/mobile.html?v=20261224-production';
+ const next=desktop?'production-3.1/desktop.html?v=20261225-production-311':'production-3.1/mobile.html?v=20261225-production-311';
  clearTimeout(pending);
  if(next===selected){frame.classList.remove('switching');sync();return}
  const load=()=>{selected=next;frame.src=next;frame.title=desktop?'CAR WASH — 3.1':'CAR WASH — 2.5.1'};
