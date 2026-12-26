@@ -1,0 +1,17 @@
+/* Approved 4.0 photography. No color filter is applied. */
+.photo-hero{background-image:url("hero.webp")}
+.photo-self{background-image:url("gun.webp")}
+.photo-manual{background-image:url("mitt.webp")}
+.hero.photo-hero{background-position:right center}
+.service-card.photo-self{background-position:right center}
+.service-card.photo-manual{background-position:50% 63%}
+.home-intro.photo-hero{background-color:#111315;background-image:linear-gradient(90deg,#090a0bc9 0%,#090a0b9c 52%,#090a0b14 100%),url("hero.webp");background-size:cover;background-position:right center;border-radius:18px;color:#f5f4f1}
+.home-intro.photo-hero h2,.home-intro.photo-hero p{text-shadow:0 2px 8px #000}
+.home-tile:has(.home-photo){isolation:isolate}
+.home-tile .home-photo{position:absolute;inset:0;z-index:-2;display:block;background-size:cover;background-position:center;pointer-events:none;filter:none}
+.home-tile .home-photo.photo-self{background-position:77% center}
+.home-tile .home-photo.photo-manual{background-position:50% 64%}
+.home-tile:has(.home-photo)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#070809e0 0%,#070809a8 43%,#07080930 100%),linear-gradient(0deg,#090a0bba,transparent 54%)}
+.home-tile:has(.home-photo)::after{display:none}
+.home-tile:has(.home-photo) h3,.home-tile:has(.home-photo) p,.home-tile:has(.home-photo) small,.home-tile:has(.home-photo) .home-tile-bottom{text-shadow:0 1px 6px #000}
+@media(max-width:360px){header:not(.topbar) h1{font-size:27px}}
