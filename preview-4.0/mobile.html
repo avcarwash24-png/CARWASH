@@ -136,7 +136,7 @@ function prices(){return `<div class="section-label">ВЫБЕРИТЕ ТИП А�
 let currentPage='Главное меню';const pageParents={};function show(name){const previous=currentPage;if(name!==previous){if(['Где купить карту','Пополнение карты','Функция паузы','Кэшбэк','Запрещено','Стоимость мойки'].includes(name)&&pageParents[previous]!==name){pageParents[name]=previous}currentPage=name}const content=document.getElementById('content');if(name==='Главное меню'){mode='home'}else if(name==='Мойка самообслуживания'){mode='self'}else if(name==='Ручная мойка'||name==='Прайс'){mode='manual'}else if(name==='Шиномонтаж'){mode='tire'}else if(name==='Экспресс-замена масла'){mode='oil'}
 document.getElementById('subtitle').textContent=mode==='self'?'Автомойка самообслуживания':mode==='manual'?'Ручная автомойка':mode==='tire'?'Шиномонтаж':mode==='oil'?'Экспресс-замена масла':'Комплексный уход за автомобилем в Минске';document.getElementById('headStatus').innerHTML=mode==='self'?'<span class="status-dot"></span>Круглосуточно 24/7 · 6 постов':mode==='manual'?'В порядке живой очереди':'Ждановичи · Кольцевая, 19';
 if(name==='Главное меню'){content.innerHTML=`
-<div class="home-intro photo-hero">
+<div class="home-intro">
   <span class="home-kicker"><i></i> AV.CAR WASH · ЖДАНОВИЧИ</span>
   <h2>Уход, который<br>видно с первого взгляда.</h2>
   <p>Премиальный подход к уходу за автомобилем. Выберите свою услугу.</p>
@@ -167,7 +167,7 @@ if(name==='Главное меню'){content.innerHTML=`
     <div class="home-tile-bottom"><span>Подробнее</span><span class="arrow">›</span></div>
   </button>
 </div>
-<button type="button" class="loyalty-banner" onclick="show('Клиентская карта')" aria-label="Карта клиента — посекундная оплата, пауза и накопительный кэшбэк 7% за каждые 100 BYN пополнений. Подробнее"><img src="loyalty-banner.jpeg" width="1290" height="511" alt="Карта клиента CAR WASH" decoding="async"></button>
+
 <div class="section-label">БЫСТРЫЙ ДОСТУП</div>
 <div class="home-quick">
   <button onclick="show('Как нас найти')"><span class="menu-icon">${icon('location')}</span>Как нас найти</button>
