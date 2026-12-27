@@ -200,7 +200,14 @@ dialog #c a.cw-call{display:inline-flex;align-items:center;gap:9px;min-height:43
 dialog #c a.cw-call:hover,dialog #c a.cw-call:focus-visible{background:#ffb56e;color:#17100a;outline-offset:3px}
 @media(max-width:650px){.cw-card-detail .cw-info-surface{padding:15px}.cw-card-detail .cw-payment-grid{grid-template-columns:1fr}.cw-card-detail .cw-reward-example{font-size:18px;gap:6px}}
 </style>
-<style id="cw-call-icon-polish">dialog #c .cw-call-icon{width:17px;height:17px;display:block;flex:none;fill:currentColor}</style></head>
+<style id="cw-call-icon-polish">dialog #c .cw-call-icon{width:17px;height:17px;display:block;flex:none;fill:currentColor}</style><style id="cw-desktop-pinned-main-menu">
+/* Keep the existing return control inside the scrollable dialog. */
+dialog#d > .main-menu-back{display:inline-flex;position:sticky;top:0;bottom:auto;z-index:30;align-items:center;gap:7px;width:auto;min-height:36px;padding:7px 13px;margin:0 0 10px;border:1px solid #b87948;border-radius:8px;background:#242424;color:#fff;font-size:14px;font-weight:600;line-height:20px;box-shadow:0 3px 12px #0006}
+dialog#d > .main-menu-back svg{width:14px;height:14px;flex:none;fill:none;stroke:#ff8a24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog#d > .main-menu-back:hover{border-color:var(--orange);background:#30251e;color:#fff}
+dialog#d > .legacy-close{display:none}
+dialog.service-detail #c .detail-nav{top:46px}
+</style></head>
 <body>
 <div class="desktop-fixed-bg" aria-hidden="true"></div>
 <div class="site">
